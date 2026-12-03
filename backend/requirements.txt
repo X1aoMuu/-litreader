@@ -1,0 +1,11 @@
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+pymysql==1.2.4
+jieba==0.42.1
+scikit-learn==1.9.1
+numpy==2.5.5
+python-dotenv==1.2.4
+pydantic==2.14.4
+requests==2.32.5
+# 可选：语义向量检索（本地模型，首次运行会下载约 470MB 模型）
+sentence-transformers==6.3.0
