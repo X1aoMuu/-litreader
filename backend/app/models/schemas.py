@@ -93,3 +93,68 @@ class UserOut(BaseModel):
     username: str
     nickname: str = ""
     token: Optional[str] = None
+
+
+# ---- 智能问答（RAG）----
+class AskRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=500, description="用户问题")
+    top_k: int = Field(3, ge=1, le=8, description="召回的知识块数量")
+
+
+class Citation(BaseModel):
+    """回答引用的知识来源。"""
+    source_type: str                    # paper（文献库）/ entry（人工条目）
+    ref_id: int
+    title: str
+    snippet: str = ""
+    score: float = 0.0
+    category: Optional[str] = None
+    publish_year: Optional[int] = None
+
+
+class AskResponse(BaseModel):
+    answer: str
+    citations: List[Citation] = []
+    mode: str = "extractive"            # generative / extractive / no-context
+    model: str = "-"
+    used_chunks: int = 0
+    elapsed_ms: float = 0
+    has_llm_key: bool = False
+
+
+class KbEntryIn(BaseModel):
+    title: str = Field(..., min_length=2, max_length=200, description="条目标题")
+    content: str = Field(..., min_length=5, max_length=8000, description="条目正文")
+    tags: str = Field("", max_length=200, description="标签，分号分隔")
+
+
+class KbEntryOut(BaseModel):
+    id: int
+    title: str
+    content: str
+    tags: str = ""
+    created_by: str = ""
+    created_at: Optional[str] = None
+    content_len: Optional[int] = None
+
+
+class KbListResponse(BaseModel):
+    total: int
+    entries: List[KbEntryOut]
+
+
+class KbStatsResponse(BaseModel):
+    paper_count: int
+    entry_count: int
+    chunk_count: int
+    qa_count: int = 0
+    semantic_ready: bool = False
+
+
+class QaHistoryItem(BaseModel):
+    id: int
+    question: str
+    answer: str = ""
+    mode: str = ""
+    elapsed_ms: float = 0
+    created_at: Optional[str] = None

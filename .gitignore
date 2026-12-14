@@ -20,6 +20,8 @@ logs/*.log
 .env
 # 文献向量缓存（启动时会自动重建）
 backend/data/doc_vectors.npz
+# 知识库向量缓存（知识块变更后自动重建）
+backend/data/kb_vectors.npz
 
 # ---------- 编辑器 / 系统 ----------
 .idea/

@@ -4,12 +4,12 @@ title LitReader - Stop Services
 cd /d "%~dp0"
 
 echo ============================================================
-echo   LitReader - stopping backend (8000) and frontend (5173)
+echo   LitReader QA - stopping backend (8001) and frontend (5174)
 echo ============================================================
 echo.
 
-call :kill_port 8000
-call :kill_port 5173
+call :kill_port 8001
+call :kill_port 5174
 
 echo.
 echo Done.

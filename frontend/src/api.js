@@ -1,7 +1,8 @@
 import axios from 'axios'
 
 // 后端 API 地址，可在此统一修改
-const BASE_URL = 'http://127.0.0.1:8000/api'
+// 智能问答版使用 8001 端口，与原项目（8000）错开，两套可同时运行
+const BASE_URL = 'http://127.0.0.1:8001/api'
 
 const http = axios.create({
   baseURL: BASE_URL,
@@ -63,6 +64,29 @@ export const api = {
   // 文献详情（含相似文献）
   getDocument(id, relatedK = 5) {
     return http.get(`/documents/${id}`, { params: { related_k: relatedK } })
+  },
+  // 智能问答（RAG）
+  askQa(params) {
+    return http.post('/qa/ask', params)
+  },
+  qaHistory(limit = 10) {
+    return http.get('/qa/history', { params: { limit } })
+  },
+  // 知识库管理
+  listKb(params) {
+    return http.get('/kb', { params })
+  },
+  addKb(params) {
+    return http.post('/kb', params)
+  },
+  deleteKb(id) {
+    return http.delete(`/kb/${id}`)
+  },
+  rebuildKb() {
+    return http.post('/kb/rebuild')
+  },
+  kbStats() {
+    return http.get('/kb/stats')
   },
 }
 

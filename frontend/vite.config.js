@@ -5,9 +5,9 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [vue()],
   server: {
-    // 固定 5173；strictPort 让端口被占用时直接报错，
-    // 避免 vite 悄悄换成 5174 而启动脚本仍打开 5173 的空白页。
-    port: 5173,
+    // 智能问答版固定 5174：与原项目（5173）错开，两套可以同时运行。
+    // strictPort 让端口被占用时直接报错，避免 vite 悄悄换端口导致白屏。
+    port: 5174,
     strictPort: true,
   },
 })

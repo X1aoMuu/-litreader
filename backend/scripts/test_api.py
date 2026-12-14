@@ -1,7 +1,7 @@
 """系统测试脚本：对核心功能与辅助功能进行正常、异常、边界输入测试。
 
 用法：python scripts/test_api.py
-前置：后端服务已启动（127.0.0.1:8000）
+前置：后端服务已启动（智能问答版为 127.0.0.1:8001）
 """
 import json
 import os
@@ -12,7 +12,7 @@ import urllib.request
 # 保证能 import 到 app 包（脚本在 backend/scripts 下运行）
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-BASE = "http://127.0.0.1:8000/api"
+BASE = "http://127.0.0.1:8001/api"
 
 
 def post(path, payload, token=None):

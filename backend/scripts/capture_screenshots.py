@@ -12,7 +12,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(os.path.dirname(BASE_DIR), "report_shots")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-FRONT_URL = "http://localhost:5173"
+FRONT_URL = "http://localhost:5174"
 VIEWPORT = {"width": 1400, "height": 900}
 
 

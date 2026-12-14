@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import SearchView from './components/SearchView.vue'
+import QaView from './components/QaView.vue'
 import KeywordView from './components/KeywordView.vue'
 import SummaryView from './components/SummaryView.vue'
 import RecommendView from './components/RecommendView.vue'
@@ -81,6 +82,13 @@ async function handleLogout() {
           <SearchView />
         </el-tab-pane>
 
+        <el-tab-pane name="qa">
+          <template #label>
+            <span class="tab-label"><el-icon><ChatDotRound /></el-icon> 智能问答</span>
+          </template>
+          <QaView />
+        </el-tab-pane>
+
         <el-tab-pane name="keyword">
           <template #label>
             <span class="tab-label"><el-icon><Aim /></el-icon> 关键词提取</span>
@@ -105,7 +113,7 @@ async function handleLogout() {
     </el-main>
 
     <el-footer class="app-footer">
-      《自然语言处理》课程期末项目 · 智能文献阅读助手 · 基于 FastAPI + Vue3 + MySQL
+      《自然语言处理》课程期末项目 · 智能文献阅读助手（智能问答增强版）· 基于 FastAPI + Vue3 + MySQL
     </el-footer>
   </el-container>
 </template>

@@ -5,8 +5,14 @@
 $ErrorActionPreference = 'Continue'
 
 $root   = Split-Path -Parent $MyInvocation.MyCommand.Path
-$bport  = 8000
-$fport  = 5173
+# Keep every downloaded resource (pip wheels, HuggingFace models) on E: drive.
+if (Test-Path 'E:\LitReaderCache') {
+    $env:HF_HOME       = 'E:\LitReaderCache\huggingface'
+    $env:HF_HUB_CACHE  = 'E:\LitReaderCache\huggingface\hub'
+    $env:PIP_CACHE_DIR = 'E:\LitReaderCache\pip'
+}
+$bport  = 8001
+$fport  = 5174
 $logdir = Join-Path $root 'logs'
 $utf8   = New-Object System.Text.UTF8Encoding($false)
 [Console]::OutputEncoding = $utf8
@@ -52,7 +58,7 @@ function Wait-Port([int]$port, [int]$seconds) {
 
 Clear-Host
 Write-Line '============================================================'
-Write-Line '  LitReader - Academic Literature Reading Assistant'
+Write-Line '  LitReader QA - Literature Assistant with RAG Chat'
 Write-Line "  Backend : http://127.0.0.1:$bport"
 Write-Line "  Frontend: http://localhost:$fport"
 Write-Line '============================================================'
@@ -145,6 +151,9 @@ Write-Line
 Write-Line '  Demo accounts : demo / 123456        testuser / 123456'
 Write-Line "  API docs      : http://127.0.0.1:$bport/docs"
 Write-Line "  Logs          : logs\backend.log   logs\frontend.log"
+Write-Line ''
+Write-Line '  Quick QA demo : open the "Intelligent QA" tab, ask'
+Write-Line '                  "What is attention mechanism?"'
 Write-Line
 Write-Line '  The first search may take a few seconds while the model warms up.'
 Write-Line '  Services run in their own background processes - this window can be'
